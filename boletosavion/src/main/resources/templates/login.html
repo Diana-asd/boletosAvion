@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Skyplane - Iniciar Sesión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #121214;
+            color: #e1e1e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        .login-card {
+            background-color: #1a1a1e;
+            border: 1px solid #29292e;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+        }
+        .brand-title {
+            color: #00b37e;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .brand-subtitle {
+            color: #8d8d99;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .form-label {
+            color: #c4c4cc;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .form-control {
+            background-color: #121214;
+            border: 1px solid #29292e;
+            color: #ffffff;
+            border-radius: 6px;
+            padding: 0.75rem;
+        }
+        .form-control:focus {
+            background-color: #121214;
+            border-color: #00b37e;
+            color: #ffffff;
+            box-shadow: 0 0 0 2px rgba(0, 179, 126, 0.2);
+        }
+        .btn-submit {
+            background-color: #00b37e;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            padding: 0.75rem;
+            border-radius: 6px;
+            width: 100%;
+            margin-top: 1rem;
+            transition: background-color 0.2s;
+        }
+        .btn-submit:hover {
+            background-color: #00875f;
+        }
+        .alert-danger {
+            background-color: #f75a68;
+            border: none;
+            color: #ffffff;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            padding: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2 class="brand-title">SKYPLANE</h2>
+        <p class="brand-subtitle">Sistema de Gestión de Vuelos y Boletos</p>
+        
+       
+        <div th:if="${error}" class="alert alert-danger mb-3 text-center" role="alert">
+            <span th:text="${error}"></span>
+        </div>
+
+        <form th:action="@{/login}" method="POST">
+            <div class="mb-3">
+                <label for="username" class="form-label">Nombre de Usuario</label>
+                <input type="text" id="username" name="username" 
+                       class="form-control" placeholder="Ej. admin o agente1" 
+                       required autocomplete="off">
+            </div>
+            
+            <div class="mb-4">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" id="password" name="password" 
+                       class="form-control" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn btn-submit">Ingresar al Sistema</button>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

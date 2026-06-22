@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mantener Reservas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container bg-white p-4 mt-5 rounded shadow">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary"><i class="bi bi-journal-bookmark-fill me-2"></i>Mantener Reservas</h2>
+            <a th:href="@{/reserva/mantener/nuevo}" class="btn btn-success">
+                <i class="bi bi-plus-circle-fill me-1"></i> Registrar Nueva Reserva
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID Reserva</th>
+                        <th>Cliente</th>
+                        <th>Fecha Reserva</th>
+                        <th>Total a Pagar</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${listaReservas}">
+                        <td th:text="${r.idReserva}">1</td>
+                        <td th:text="${r.cliente != null ? r.cliente.nombres + ' ' + r.cliente.apellidos : 'Sin Cliente'}">Juan Perez</td>
+                        <td th:text="${#temporals.format(r.fechaReserva, 'yyyy-MM-dd HH:mm')}">2026-06-13 16:00</td>
+                        <td th:text="'$/ ' + ${r.totalPagar}" class="fw-bold text-success">$/ 0.00</td>
+                        <td>
+                            <span th:text="${r.estado}" 
+                                  th:classappend="${r.estado == 'PENDIENTE' ? 'badge bg-warning text-dark' : 'badge bg-success'}">
+                                PENDIENTE
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a th:href="@{/reserva/mantener/editar/{id}(id=${r.idReserva})}" class="btn btn-warning btn-sm me-1">
+                                <i class="bi bi-pencil-square"></i> Editar
+                            </a>
+                            <a th:href="@{/reserva/mantener/eliminar/{id}(id=${r.idReserva})}" 
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Seguro que deseas eliminar esta reserva?');">
+                                <i class="bi bi-trash-fill"></i> Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(listaReservas)}">
+                        <td colspan="6" class="text-center text-muted py-4">No hay reservas registradas en el sistema.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="mt-4">
+            <a href="/menu" class="btn btn-secondary">
+                <i class="bi bi-arrow-left-circle me-1"></i> Regresar al Menú Principal
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

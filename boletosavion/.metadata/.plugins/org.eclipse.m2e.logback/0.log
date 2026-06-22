@@ -1,0 +1,15 @@
+2026-06-15 11:58:38,788 [Worker-6: Loading available Gradle versions] INFO  o.e.b.c.i.u.g.PublishedGradleVersions - Gradle version information cache is not available. Remote download required.
+2026-06-15 12:02:48,449 [Worker-4: Loading available Gradle versions] INFO  o.e.b.c.i.u.g.PublishedGradleVersions - Gradle version information cache is up-to-date. Trying to read.
+2026-06-15 12:52:39,290 [Worker-1: Updating Maven Project] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Update started
+2026-06-15 12:52:39,294 [Worker-1: Updating Maven Project] INFO  o.e.m.c.i.p.ProjectConfigurationManager - Update completed for 0 poms: local refresh takes 0.00 sec, refresh facades takes 0.00 sec, update config takes 0.00 sec 
+2026-06-15 12:54:12,656 [Worker-5: Loading available Gradle versions] INFO  o.e.b.c.i.u.g.PublishedGradleVersions - Gradle version information cache is up-to-date. Trying to read.
+2026-06-15 12:56:02,228 [Worker-9: Loading available Gradle versions] INFO  o.e.b.c.i.u.g.PublishedGradleVersions - Gradle version information cache is up-to-date. Trying to read.
+2026-06-15 13:07:32,401 [Start Help Server] INFO  org.eclipse.jetty.server.Server - jetty-12.1.6; built: 2026-01-27T18:53:19.182Z; git: 88ca559572b1c8858b3c5684bb0293fa64e5e90f; jvm 25.0.2+10-LTS
+2026-06-15 13:07:32,450 [Start Help Server] INFO  o.e.j.server.handler.ContextHandler - Started oeje8n.ContextHandler$CoreContextHandler@be33e3e{/help,/help,b=null,a=AVAILABLE,h=oeje8n.ContextHandler$CoreContextHandler$CoreToNestedHandler@446ea66f{STARTED}}
+2026-06-15 13:07:32,451 [Start Help Server] INFO  o.e.j.s.DefaultSessionIdManager - Session workerName=node0
+2026-06-15 13:07:32,470 [Start Help Server] INFO  o.e.jetty.server.AbstractConnector - Started oejs.ServerConnector@4bb7e81e{HTTP/1.1, (http/1.1)}{127.0.0.1:60917}
+2026-06-15 13:07:32,471 [Start Help Server] INFO  org.eclipse.jetty.server.Server - Started oejs.Server@41ba987d{STARTING}[12.1.6,sto=0] @73ms
+2026-06-15 13:07:33,035 [qtp638867370-111] INFO  o.e.j.e.nested.ContextHandler._help - Warning: No org.apache.tomcat.JarScanner set in ServletContext. Falling back to default JarScanner implementation.
+2026-06-15 13:07:33,429 [qtp638867370-111] INFO  o.e.j.e.nested.ContextHandler._help - Warning: No org.apache.tomcat.JarScanner set in ServletContext. Falling back to default JarScanner implementation.
+2026-06-15 13:09:29,072 [Stop Help Server] INFO  org.eclipse.jetty.server.Server - Stopped oejs.Server@41ba987d{STOPPING}[12.1.6,sto=0]
+2026-06-15 13:09:29,074 [Stop Help Server] INFO  o.e.jetty.server.AbstractConnector - Stopped oejs.ServerConnector@4bb7e81e{HTTP/1.1, (http/1.1)}{127.0.0.1:0}

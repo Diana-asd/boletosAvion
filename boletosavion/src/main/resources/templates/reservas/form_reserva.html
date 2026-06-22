@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Reserva</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5" style="max-width: 600px;">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0">
+                    <i class="bi bi-journal-check me-2"></i>
+                    <span th:text="${reserva.idReserva == 0} ? 'Registrar Pre-Reserva' : 'Modificar Reserva'">Formulario de Reserva</span>
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <form th:action="@{/reserva/mantener/guardar}" th:object="${reserva}" method="post">
+                    
+                    <input type="hidden" th:field="*{idReserva}" />
+                    <input type="hidden" th:field="*{fechaReserva}" />
+                    <input type="hidden" th:field="*{totalPagar}" />
+
+                    <div class="mb-4">
+                        <label class="form-label font-weight-bold fw-bold">Seleccionar Cliente de la Reserva:</label>
+                        <select th:field="*{cliente}" class="form-select" required>
+                            <option value="">-- Seleccione un Cliente --</option>
+                            <option th:each="c : ${listaClientes}" 
+                                    th:value="${c.idCliente}" 
+                                    th:text="${c.nombres + ' ' + c.apellidos + ' (Doc: ' + c.pasaporteDni + ')'}"></option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Estado de Reserva:</label>
+                        <select th:field="*{estado}" class="form-select">
+                            <option value="PENDIENTE">PENDIENTE</option>
+                            <option value="PAGADA">PAGADA</option>
+                            <option value="CANCELADA">CANCELADA</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex justify-content-between pt-3">
+                        <a href="/reserva/mantener" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left-circle me-1"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-hdd-fill me-1"></i> Guardar Pre-Reserva
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

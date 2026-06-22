@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Comprar Boleto de Avión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container bg-white p-4 mt-5 rounded shadow" style="max-width: 700px;">
+        
+        <div class="d-flex align-items-center mb-4 border-bottom pb-3">
+            <h2 class="text-primary mb-0">
+                <i class="bi bi-ticket-perforated-fill me-2"></i>Emitir y Comprar Boleto de Avión
+            </h2>
+        </div>
+
+        <form th:action="@{/boleto/guardar}" th:object="${boleto}" method="post" class="row g-3">
+            
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Asociar a Reserva ID:</label>
+                <select th:field="*{idReserva}" class="form-select" required>
+                    <option value="">-- Seleccione Reserva --</option>
+                    <option th:each="r : ${listaReservas}" 
+                            th:value="${r.idReserva}" 
+                            th:text="'Reserva #' + ${r.idReserva} + ' - ' + ${r.cliente.nombres} + ' ' + ${r.cliente.apellidos}"></option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Seleccionar Vuelo:</label>
+                <select th:field="*{idVuelo}" id="comboVuelo" class="form-select" required>
+                    <option value="">-- Seleccione Vuelo --</option>
+                    <option th:each="v : ${listaVuelos}" 
+                            th:value="${v.idVuelo}" 
+                            th:text="'Vuelo ID: ' + ${v.idVuelo} + ' - Código: ' + ${v.codigoVuelo}"></option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Seleccionar Número de Asiento:</label>
+                <select th:field="*{idAsiento}" id="comboAsiento" class="form-select" required>
+                    <option value="" data-clase="">-- Seleccione Asiento --</option>
+                    <option th:each="a : ${listaAsientos}" 
+                            th:value="${a.idAsiento}" 
+                            th:data-clase="${a.clase}"
+                            th:text="'Asiento: ' + ${a.numeroAsiento} + ' [' + ${a.clase} + ']'"></option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label fw-bold text-secondary">Precio del Boleto ($/):</label>
+                <input type="number" step="0.01" th:field="*{precioFinal}" id="txtPrecio" 
+                       class="form-control text-success fw-bold" 
+                       style="background-color: #e9ecef; cursor: not-allowed;" readonly placeholder="0.00" required />
+            </div>
+
+            <hr class="text-muted my-4">
+
+            <h5 class="text-secondary mb-2"><i class="bi bi-person-fill me-1"></i>Datos del Pasajero</h5>
+
+            <div class="col-md-7">
+                <label class="form-label fw-bold text-secondary">Nombres y Apellidos del Pasajero:</label>
+                <input type="text" th:field="*{pasajeroNombre}" class="form-control" placeholder="Ej. Jeanpierre Palacios" required />
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label fw-bold text-secondary">Documento / Pasaporte:</label>
+                <input type="text" th:field="*{pasajeroDocumento}" class="form-control" placeholder="Ej. 74125896" required />
+            </div>
+
+            <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                <a href="/menu" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left-circle me-1"></i> Regresar al Menú Principal
+                </a>
+                <button type="submit" class="btn btn-success px-4">
+                    <i class="bi bi-check-circle-fill me-1"></i> Confirmar y Registrar Compra
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function calcularPrecioDinamico() {
+            const idVuelo = document.getElementById('comboVuelo').value;
+            const comboAsiento = document.getElementById('comboAsiento');
+            const txtPrecio = document.getElementById('txtPrecio');
+            
+            // Extraemos la clase del asiento seleccionado desde el atributo data-clase
+            const opcionAsientoSeleccionado = comboAsiento.options[comboAsiento.selectedIndex];
+            const claseAsiento = opcionAsientoSeleccionado.getAttribute('data-clase');
+
+            // Si ambos campos están seleccionados, hacemos la llamada al servidor
+            if (idVuelo && claseAsiento) {
+                fetch('/boleto/obtener-precio/' + idVuelo + '/' + encodeURIComponent(claseAsiento))
+                    .then(response => response.json())
+                    .then(precio => {
+                        txtPrecio.value = parseFloat(precio).toFixed(2);
+                    })
+                    .catch(error => {
+                        console.error('Error al obtener la tarifa:', error);
+                        txtPrecio.value = "0.00";
+                    });
+            } else {
+                txtPrecio.value = "0.00";
+            }
+        }
+
+        // Escuchamos los cambios en ambos selectores para actualizar al instante
+        document.getElementById('comboVuelo').addEventListener('change', calcularPrecioDinamico);
+        document.getElementById('comboAsiento').addEventListener('change', calcularPrecioDinamico);
+    </script>
+</body>
+</html>
